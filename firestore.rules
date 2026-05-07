@@ -1,0 +1,72 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    // Doctor rules - Publicly readable, admin writeable (mocking admin as false for now except for developer)
+    match /doctors/{doctorId} {
+      allow read: if true;
+      allow write: if false; // Only via backend or admin
+    }
+
+    // Department rules
+    match /departments/{deptId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // Facility rules
+    match /facilities/{facilityId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // Review rules
+    function isValidReview(data) {
+      return data.patientName is string && data.patientName.size() <= 100 &&
+             data.rating is number && data.rating >= 1 && data.rating <= 5 &&
+             data.comment is string && data.comment.size() <= 1000 &&
+             (!('photoUrl' in data) || (data.photoUrl is string && data.photoUrl.size() <= 1000));
+    }
+
+    match /reviews/{reviewId} {
+      allow read: if true;
+      allow create: if isValidReview(incoming()) && (incoming().date == request.time);
+      allow update, delete: if false;
+    }
+
+    // Appointment rules
+    function isValidAppointment(data) {
+      return data.patientName is string && data.patientName.size() <= 100 &&
+             data.patientPhone is string && data.patientPhone.size() <= 20 &&
+             data.doctorId is string &&
+             data.date is string &&
+             data.time is string &&
+             data.status == 'pending';
+    }
+
+    match /appointments/{appointmentId} {
+      allow create: if isValidAppointment(incoming()) && (incoming().createdAt == request.time);
+      allow read: if false; // Privacy: patients shouldn't list all appointments
+      allow update, delete: if false;
+    }
+  }
+}

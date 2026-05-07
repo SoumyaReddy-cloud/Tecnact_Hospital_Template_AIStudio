@@ -1,0 +1,6 @@
+{
+  "name": "Sanjeevani Hospital",
+  "description": "Modern, premium healthcare portal for Sanjeevani Hospital. Book appointments, find specialists, and access world-class medical care.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["Appointments", "Patient Reviews", "Doctor Search"]
+}
