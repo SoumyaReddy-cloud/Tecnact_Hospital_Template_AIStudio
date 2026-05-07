@@ -16,14 +16,14 @@ export default function Hero() {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
-          className="space-y-8"
+          className="space-y-8 z-20"
         >
           <div className="inline-flex items-center space-x-2 bg-white/80 backdrop-blur-md border border-white px-4 py-2 rounded-full text-[10px] font-black tracking-[0.2em] uppercase text-cyan-700 shadow-xl shadow-cyan-900/5">
             <ShieldCheck className="w-3 h-3" />
             <span>Trusted by 50,000+ Patients</span>
           </div>
 
-          <h1 className="text-6xl md:text-8xl font-black text-slate-900 leading-[0.95] tracking-tighter">
+          <h1 className="text-5xl md:text-7xl lg:text-8xl font-black text-slate-900 leading-[0.95] tracking-tighter">
             Compassionate <br />
             <span className="text-cyan-600 font-serif italic font-light drop-shadow-sm">Care.</span>
           </h1>
@@ -69,7 +69,7 @@ export default function Hero() {
           transition={{ duration: 1, delay: 0.2 }}
           className="relative hidden lg:block"
         >
-          <div className="relative z-10 rounded-[40px] overflow-hidden shadow-2xl rotate-2 hover:rotate-0 transition-transform duration-700">
+          <div className="relative z-10 rounded-[40px] overflow-hidden shadow-2xl transition-transform duration-700">
             <img 
               src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?q=80&w=1200" 
               alt="Sanjeevani Hospital"
